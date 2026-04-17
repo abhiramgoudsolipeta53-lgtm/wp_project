@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bistro — Admin Portal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #c9a96e;
+  --gold-light: #e8c98a;
+  --dark: #0e0c0a;
+  --dark-2: #1a1714;
+  --dark-3: #252018;
+  --surface: #1f1c16;
+  --border: rgba(201,169,110,0.2);
+  --text: #f0ead8;
+  --muted: #8a8070;
+  --error: #e07070;
+  --success: #7ec8a0;
+  --purple: #9b8ec4;
+  --purple-light: rgba(155,142,196,0.1);
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+body {
+  min-height: 100vh;
+  background: var(--dark);
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+/* Ambient BG */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background:
+    radial-gradient(ellipse 600px 600px at 80% 20%, rgba(155,142,196,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 400px 400px at 20% 80%, rgba(201,169,110,0.05) 0%, transparent 60%);
+  pointer-events: none;
+}
+/* Grid pattern */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(rgba(201,169,110,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,169,110,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+.card {
+  width: 100%;
+  max-width: 460px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(201,169,110,0.05);
+  animation: appear 0.5s ease backwards;
+  position: relative;
+  z-index: 1;
+}
+@keyframes appear { from { opacity:0; transform: translateY(30px) scale(0.97); } to { opacity:1; transform: translateY(0) scale(1); } }
+
+/* CARD HEADER */
+.card-header {
+  background: linear-gradient(135deg, var(--dark-3), #1a1520);
+  padding: 44px 44px 36px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.card-header::before {
+  content: '';
+  position: absolute;
+  top: -50px; left: 50%; transform: translateX(-50%);
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(155,142,196,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+.shield-icon {
+  width: 72px; height: 72px;
+  background: linear-gradient(135deg, var(--purple), #7b68b8);
+  border-radius: 20px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px;
+  margin: 0 auto 20px;
+  box-shadow: 0 12px 30px rgba(155,142,196,0.3);
+  position: relative;
+}
+.shield-icon::after {
+  content: '';
+  position: absolute; inset: -1px;
+  border-radius: 21px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+  pointer-events: none;
+}
+.card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.card-sub {
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+}
+
+/* CARD BODY */
+.card-body { padding: 36px 44px 44px; }
+
+/* CREDS BOX */
+.creds-box {
+  background: var(--dark-3);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 24px;
+}
+.creds-title {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--purple);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.cred-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+  padding: 3px 0;
+  font-family: 'Courier New', monospace;
+}
+.cred-line strong { color: var(--text); }
+
+/* FIELDS */
+.field { margin-bottom: 20px; }
+.field label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.input-wrap { position: relative; display: flex; align-items: center; }
+.input-wrap .icon {
+  position: absolute; left: 16px;
+  font-size: 15px; color: var(--muted);
+  pointer-events: none;
+}
+.field input {
+  width: 100%;
+  padding: 14px 16px 14px 46px;
+  background: var(--dark-2);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: 0.25s;
+}
+.field input::placeholder { color: var(--muted); }
+.field input:focus {
+  border-color: var(--purple);
+  background: var(--dark-3);
+  box-shadow: 0 0 0 4px rgba(155,142,196,0.1);
+}
+
+/* MESSAGES */
+.msg {
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  margin-bottom: 20px;
+  display: none;
+}
+.msg.error { background: rgba(224,112,112,0.1); border:1px solid rgba(224,112,112,0.3); color:var(--error); }
+.msg.success { background: rgba(126,200,160,0.1); border:1px solid rgba(126,200,160,0.3); color:var(--success); }
+.msg.show { display:block; }
+
+/* BUTTON */
+.btn-primary {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(135deg, #9b8ec4, #7b68b8);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s;
+  box-shadow: 0 8px 24px rgba(155,142,196,0.3);
+  letter-spacing: 0.3px;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(155,142,196,0.4); }
+.btn-primary:active { transform: translateY(0); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* BACK LINK */
+.back-row {
+  text-align: center;
+  margin-top: 22px;
+}
+.back-link {
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.back-link:hover { color: var(--gold); }
+
+/* WARNING */
+.warn-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(201,169,110,0.07);
+  border: 1px solid rgba(201,169,110,0.15);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-top: 20px;
+  font-size: 12px;
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="card-header">
+    <div class="shield-icon">🔐</div>
+    <h1 class="card-title">Admin Portal</h1>
+    <p class="card-sub">Bistro Restaurant Management</p>
+  </div>
+  <div class="card-body">
+    <div class="creds-box">
+      <div class="creds-title">🧪 Admin Credentials</div>
+      <div class="cred-line">Username <strong>admin</strong></div>
+      <div class="cred-line">Password <strong>admin123</strong></div>
+    </div>
+
+    <div class="msg error" id="errMsg"></div>
+    <div class="msg success" id="okMsg"></div>
+
+    <div class="field">
+      <label>Admin Username</label>
+      <div class="input-wrap">
+        <span class="icon">👤</span>
+        <input type="text" id="adminUser" placeholder="Enter admin username" autocapitalize="none">
+      </div>
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <div class="input-wrap">
+        <span class="icon">🗝️</span>
+        <input type="password" id="adminPw" placeholder="Enter your password">
+      </div>
+    </div>
+    <button class="btn-primary" onclick="doLogin()">Sign In as Administrator</button>
+    <div class="back-row">
+      <a href="login.html" class="back-link">← Back to Customer Login</a>
+    </div>
+    <div class="warn-row">
+      ⚠️ Restricted access. Unauthorized entry is strictly prohibited.
+    </div>
+  </div>
+</div>
+
+<script>
+const AdminDB = {
+  async init() {
+    if (!localStorage.getItem("rdb_session")) {
+      localStorage.setItem("rdb_session", JSON.stringify(null));
+    }
+  },
+  async login(username, password) {
+    try {
+      const res = await fetch('api.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'login', identifier: username, password: password })
+      });
+      const data = await res.json();
+      if (!data.success) return { error: data.error || 'Invalid admin credentials.' };
+      if (data.data.role !== 'admin') return { error: 'Invalid admin credentials.' };
+      
+      localStorage.setItem("rdb_session", JSON.stringify({
+        userId: data.data.id, role: data.data.role, name: data.data.name, email: data.data.email, username: data.data.username, isAdmin: true
+      }));
+      return { success: true };
+    } catch (e) {
+      return { error: 'Database connection failed.' };
+    }
+  }
+};
+AdminDB.init();
+
+function msg(id, text, type) {
+  const e = document.getElementById(id);
+  e.textContent = text; e.className='msg '+type+' show';
+}
+async function doLogin() {
+  document.getElementById('errMsg').classList.remove('show');
+  document.getElementById('okMsg').classList.remove('show');
+  const u = document.getElementById('adminUser').value.trim();
+  const p = document.getElementById('adminPw').value;
+  if (!u||!p){msg('errMsg','Please fill in all fields.','error');return;}
+  const r = await AdminDB.login(u,p);
+  if (r.error){msg('errMsg',r.error,'error');return;}
+  msg('okMsg','Authentication successful! Loading dashboard…','success');
+  setTimeout(()=>location.href='admin-dashboard.html',1400);
+}
+document.addEventListener('keydown',e=>{ if(e.key==='Enter') doLogin(); });
+</script>
+</body>
+</html>
